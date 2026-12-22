@@ -34,6 +34,13 @@ Sources: the tags of [a2aproject/A2A](https://github.com/a2aproject/A2A). 1.0.0 
 
 | Rule | v0.1 | v0.2 / v0.3 | v1.0 |
 |------|------|-------------|------|
+| A2R007 | `version` | `version` (not `protocolVersion`) | `version` (not `supportedInterfaces[].protocolVersion`) |
+| A2R008 | `capabilities` | `capabilities` | `capabilities` (camelCase names only) |
+| A2R009, A2R010 | root fields | root fields | root fields |
+| A2R011, A2R012, A2R013 | `skills[*].name` / `description` | same | same |
+| A2R014 | `url` | `url` (`additionalInterfaces` does not count) | `supportedInterfaces[].url` |
+| A2R015 | v0.1 fields, `authentication` included | v0.2/v0.3 fields, skill `security` | v1.0 fields, skill `securityRequirements`, `userArtifacts` (1.1.0-rc) |
+| A2R016 | card and skill modes | same | same |
 | A2R017 | `capabilities` | `capabilities` | `capabilities`, also the proto names (`push_notifications`) |
 | A2R018 | `authentication` counts as the authentication section | `securitySchemes` counts as `authentication`, `url` as `supportedInterfaces` | `securitySchemes` counts as `authentication`, `securityRequirements` as `security`, `supportedInterfaces` as `url` |
 | A2R019 | `authentication.schemes` | `securitySchemes.*.type` and `scheme` | `securitySchemes.*.<wrapper>` and `scheme` |

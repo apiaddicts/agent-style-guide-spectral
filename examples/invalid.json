@@ -1,24 +1,13 @@
 {
   "name": "GeoSpatial Route Planner (beta)",
   "description": "Provides route planning, traffic analysis and custom map generation.",
-  "supportedInterfaces": [
-    {
-      "url": "https://georoute-agent.example.com/a2a/v1",
-      "protocolBinding": "JSONRPC",
-      "protocolVersion": "1.0"
-    },
-    {
-      "url": "https://georoute-agent.example.com/a2a/json",
-      "protocolBinding": "HTTP+JSON",
-      "protocolVersion": "1.0"
-    }
-  ],
+  "supportedInterfaces": [],
   "provider": {
     "organization": "Example Geo Services",
     "url": "https://www.example.com"
   },
   "iconUrl": "https://georoute-agent.example.com/icon.png",
-  "version": "1.4.2",
+  "version": "v1.4",
   "documentationUrl": "https://docs.example.com/agents",
   "capabilities": {
     "streaming": false,
@@ -46,8 +35,7 @@
     }
   ],
   "defaultInputModes": [
-    "text/plain",
-    "application/json"
+    "text"
   ],
   "skills": [
     {
@@ -130,7 +118,7 @@
     },
     {
       "id": "traffic-incidents",
-      "name": "Traffic Incidents",
+      "name": "Traffic: incidents",
       "description": "Lists incidents along a route.",
       "tags": [
         "traffic",
@@ -150,7 +138,7 @@
     {
       "id": "geocode-address",
       "name": "Geocode Address",
-      "description": "Converts an address into coordinates.",
+      "description": "Geocode Address",
       "tags": [
         "maps",
         "geocoding"
@@ -179,7 +167,7 @@
     },
     {
       "id": "isochrone-map",
-      "name": "Isochrone Map",
+      "name": "todo",
       "description": "Draws the area reachable within a time budget.",
       "tags": [
         "maps",
@@ -233,5 +221,6 @@
       "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJrZXktMSJ9",
       "signature": "QFdkNLNszlGj3z3u0YQGt_T9LixY3qtdQpZmsTdDHDe3fXV9y9"
     }
-  ]
+  ],
+  "x-team": "geo-platform"
 }

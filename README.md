@@ -82,39 +82,39 @@ Each rule is documented, with its parameters and noncompliant and compliant exam
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| **A2R007** | `error` | The agent `version` is numeric: `X`, `X.X` or `X.X.X`. |
-| **A2R008** | `error` | `capabilities` declares `streaming` and `pushNotifications` as booleans. |
-| **A2R009** | `error` | The card declares `name`, `description`, `defaultInputModes` and `defaultOutputModes`. |
-| **A2R014** | `error` | The card declares its endpoint: `url` up to v0.3, `supportedInterfaces[].url` in v1.0. |
-| **A2R015** | `warn` | The card, its capabilities and its skills only use fields of the A2A specification. |
-| **A2R017** | `error` | The capabilities in `required-capabilities` are enabled (default `streaming,pushNotifications`). |
-| **A2R018** | `error` | The sections in `required-sections` are declared and not empty (default `capabilities,authentication,defaultInputModes,defaultOutputModes,skills`). |
+| **A2R007** | `error` | The Agent Card must declare a numeric version (X, X.X or X.X.X). |
+| **A2R008** | `error` | The Agent Card must state whether it supports streaming and push notifications. |
+| **A2R009** | `error` | The Agent Card must declare its name, description and default input and output modes. |
+| **A2R014** | `error` | The Agent Card must declare the URL where the agent can be reached. |
+| **A2R015** | `warn` | The Agent Card must only use fields defined by the A2A specification. |
+| **A2R017** | `error` | The Agent Card must enable the required capabilities (default: streaming and push notifications). |
+| **A2R018** | `error` | The Agent Card must declare the required sections, none of them empty (default: capabilities, authentication, input and output modes and skills). |
 
 ### Security Rules
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| **A2R019** | `error` | The authentication defines a scheme. |
-| **A2R020** | `error` | Every authentication scheme is in `allowed-schemes` (default `Bearer`). |
+| **A2R019** | `error` | The Agent Card must declare its authentication, and every scheme must be complete. |
+| **A2R020** | `error` | Authentication schemes must be among the allowed ones (default: Bearer). |
 
 ### Skills Rules
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| **A2R010** | `error` | The card declares at least one skill. |
-| **A2R012** | `error` | Every skill has a description different from its name. |
-| **A2R024** | `error` | Every skill provides at least one example. |
+| **A2R010** | `error` | The Agent Card must declare at least one skill. |
+| **A2R012** | `error` | Every skill must have a description that differs from its name. |
+| **A2R024** | `error` | Every skill must provide at least one usage example. |
 
 ### Format Rules
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| **A2R011** | `error` | Every skill name matches `pattern` (default `^[A-Za-z][A-Za-z0-9 _-]*$`). |
-| **A2R013** | `error` | No skill name matches `forbidden-pattern` (default: placeholder words such as `test` or `todo`). |
-| **A2R016** | `warn` | Input and output modes are valid MIME types. |
-| **A2R021** | `error` | Every skill `id` follows `naming-convention` (default `kebab-case`). |
-| **A2R022** | `error` | The Agent Card `name` matches `pattern` (default `^[A-Za-z][A-Za-z0-9 _-]*$`). |
-| **A2R023** | `error` | Every skill tag follows `naming-convention` (default `kebab-case`). |
+| **A2R011** | `error` | Skill names must match the configured pattern. |
+| **A2R013** | `error` | Skill names must not match the forbidden pattern (default: placeholder words such as test or todo). |
+| **A2R016** | `warn` | Input and output modes must be valid MIME types. |
+| **A2R021** | `error` | Skill ids must follow the configured naming convention (default: kebab-case). |
+| **A2R022** | `error` | The Agent Card name must match the configured pattern. |
+| **A2R023** | `error` | Skill tags must follow the configured naming convention (default: kebab-case). |
 
 ---
 
