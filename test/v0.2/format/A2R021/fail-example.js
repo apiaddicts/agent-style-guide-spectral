@@ -1,0 +1,3 @@
+const { failExample } = require("../../../helpers/rules/a2r021-skill-id-format");
+
+module.exports = failExample("v0.2");

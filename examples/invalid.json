@@ -1,0 +1,237 @@
+{
+  "name": "GeoSpatial Route Planner (beta)",
+  "description": "Provides route planning, traffic analysis and custom map generation.",
+  "supportedInterfaces": [
+    {
+      "url": "https://georoute-agent.example.com/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://georoute-agent.example.com/a2a/json",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "Example Geo Services",
+    "url": "https://www.example.com"
+  },
+  "iconUrl": "https://georoute-agent.example.com/icon.png",
+  "version": "1.4.2",
+  "documentationUrl": "https://docs.example.com/agents",
+  "capabilities": {
+    "streaming": false,
+    "extendedAgentCard": true
+  },
+  "securitySchemes": {
+    "bearerAuth": {
+      "httpAuthSecurityScheme": {
+        "bearerFormat": "JWT"
+      }
+    },
+    "basicAuth": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Basic"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "basicAuth": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "routeOptimizerTraffic",
+      "name": "Traffic-Aware Route Optimizer",
+      "description": "Calculates the optimal driving route with real-time traffic.",
+      "tags": [
+        "maps",
+        "routing",
+        "traffic"
+      ],
+      "examples": [
+        "Plan a route from Mountain View to SFO avoiding tolls.",
+        "{\"origin\": {\"lat\": 37.422, \"lng\": -122.084}}"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "bearerAuth": {
+              "list": [
+                "skills:invoke"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom-map-generator",
+      "name": "Personalized Map Generator",
+      "description": "Creates custom map images with points of interest.",
+      "tags": [
+        "Maps",
+        "data_visualization"
+      ],
+      "examples": [
+        "Map my road trip with all stops highlighted."
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "travel-time-estimator",
+      "name": "Travel Time Estimator",
+      "description": "Estimates travel time for a departure time.",
+      "tags": [
+        "routing",
+        "eta"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "bearerAuth": {
+              "list": [
+                "skills:invoke"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "traffic-incidents",
+      "name": "Traffic Incidents",
+      "description": "Lists incidents along a route.",
+      "tags": [
+        "traffic",
+        "incidents"
+      ],
+      "examples": [
+        "Incidents on I-280 northbound"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "geocode-address",
+      "name": "Geocode Address",
+      "description": "Converts an address into coordinates.",
+      "tags": [
+        "maps",
+        "geocoding"
+      ],
+      "examples": [
+        "Coordinates of 1600 Amphitheatre Parkway"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "bearerAuth": {
+              "list": [
+                "skills:invoke"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "isochrone-map",
+      "name": "Isochrone Map",
+      "description": "Draws the area reachable within a time budget.",
+      "tags": [
+        "maps",
+        "isochrones"
+      ],
+      "examples": [
+        "Area reachable in 20 minutes from downtown by bike"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "fleet-dispatch",
+      "name": "Fleet Dispatch",
+      "description": "Assigns deliveries to the nearest vehicles.",
+      "tags": [
+        "fleet",
+        "dispatch",
+        "routing"
+      ],
+      "examples": [
+        "Dispatch the 40 pending deliveries of the north depot."
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "bearerAuth": {
+              "list": [
+                "skills:invoke"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJrZXktMSJ9",
+      "signature": "QFdkNLNszlGj3z3u0YQGt_T9LixY3qtdQpZmsTdDHDe3fXV9y9"
+    }
+  ]
+}
