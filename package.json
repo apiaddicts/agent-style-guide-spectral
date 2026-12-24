@@ -1,6 +1,6 @@
 {
   "name": "@apiaddicts/agent-style-guide-spectral",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0",
   "description": "Spectral ruleset for A2A (Agent2Agent) Agent Cards by APIAddicts / GateBull",
   "main": "a2a-spectral.yaml",
   "files": [
