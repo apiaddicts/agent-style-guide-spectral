@@ -1,0 +1,26 @@
+const { linterForRule } = require("../../helpers/utils");
+const { RULE, findings, badTag, tagged, withSkills, failExpected, describeVersion } = require("../../helpers/rules/a2r023-skill-tags-format");
+const okExample = require("./A2R023/ok-example");
+const failExample = require("./A2R023/fail-example");
+const failStructural = require("./A2R023/fail-structural-edges");
+const okStructural = require("./A2R023/ok-structural-edges");
+const failLarge = require("./A2R023/fail-large-generated");
+
+describeVersion("v1.0", { okExample, failExample, failExpected: failExpected("v1.0"), failStructural, okStructural, failLarge });
+
+describe("A2R023 (A2A v1.0): tags of real agents", () => {
+  let linter;
+
+  beforeAll(async () => {
+    linter = await linterForRule(RULE);
+  });
+
+  test("the tags of the official samples are kebab-case", async () => {
+    const doc = withSkills("v1.0", [tagged("v1.0", ["maps", "routing", "navigation", "directions", "traffic"]), tagged("v1.0", ["research", "citations", "academic"], "academic-research")]);
+    expect(findings(await linter.run(doc))).toEqual([]);
+  });
+
+  test("a tag with a space, written as a phrase, is reported", async () => {
+    expect(findings(await linter.run(withSkills("v1.0", [tagged("v1.0", ["real time"])])))).toEqual([["skills.0.tags.0", badTag("real time")]]);
+  });
+});
