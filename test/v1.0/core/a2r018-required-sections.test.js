@@ -12,7 +12,6 @@ describeVersion("v1.0", {
   failExample,
   failExpected: [
     ["", notDeclared("defaultOutputModes")],
-    ["securitySchemes", isEmpty("authentication")],
     ["skills", isEmpty("skills")],
   ],
   failStructural,

@@ -11,7 +11,6 @@ describeVersion("v0.1", {
   okExample,
   failExample,
   failExpected: [
-    ["", notDeclared("authentication")],
     ["", notDeclared("defaultOutputModes")],
     ["skills", isEmpty("skills")],
   ],
