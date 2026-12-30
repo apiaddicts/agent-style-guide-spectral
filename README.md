@@ -88,7 +88,7 @@ Each rule is documented, with its parameters and noncompliant and compliant exam
 | **A2R014** | `error` | The Agent Card must declare the URL where the agent can be reached. |
 | **A2R015** | `warn` | The Agent Card must only use fields defined by the A2A specification. |
 | **A2R017** | `error` | The Agent Card must enable the required capabilities (default: streaming and push notifications). |
-| **A2R018** | `error` | The Agent Card must declare the required sections, none of them empty (default: capabilities, authentication, input and output modes and skills). |
+| **A2R018** | `error` | The Agent Card must declare the required sections, none of them empty (default: capabilities, input and output modes and skills). |
 
 ### Security Rules
 

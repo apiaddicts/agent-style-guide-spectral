@@ -2,7 +2,7 @@
  * @param {object} card - The Agent Card (given: "$", resolved: false)
  * @param {object} options - Function options
  * @param {string|string[]} options["required-sections"] - Comma-separated top-level sections the card must declare (default
- *   "capabilities,authentication,defaultInputModes,defaultOutputModes,skills"). Names are compared ignoring letter case,
+ *   "capabilities,defaultInputModes,defaultOutputModes,skills"). Names are compared ignoring letter case,
  *   spaces, hyphens and underscores, so the ProtoJSON names (default_input_modes) match too. Sections renamed between A2A
  *   versions are equivalent: authentication (v0.1) and securitySchemes (v0.2 onwards), security (v0.2-v0.3) and
  *   securityRequirements (v1.0), url (v0.x) and supportedInterfaces (v1.0). A blank value requires nothing; any other
@@ -11,7 +11,7 @@
  * @returns {Array<{message: string, path: Array<string|number>}>} one result per required section that is missing
  *   (reported on the card) or empty: null, a blank string, an empty list or an empty object (reported on the section)
  */
-const DEFAULT_SECTIONS = "capabilities,authentication,defaultInputModes,defaultOutputModes,skills";
+const DEFAULT_SECTIONS = "capabilities,defaultInputModes,defaultOutputModes,skills";
 
 const EQUIVALENT_SECTIONS = [
   ["authentication", "securityschemes"],

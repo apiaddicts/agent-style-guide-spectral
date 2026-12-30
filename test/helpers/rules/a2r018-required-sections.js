@@ -1,9 +1,9 @@
 const { linterForRule, jsonDocument, yamlDocument } = require("../utils");
-const { RELEASES, card, realisticCard, largeSkills, yamlText, findingsFor, timed } = require("../agent-card");
+const { RELEASES, card, realisticCard, largeSkills, yamlText, findingsFor, byPathAndMessage, timed } = require("../agent-card");
 
 const RULE = "a2a:A2R018";
 const OPTION = "required-sections";
-const DEFAULT_SECTIONS = ["capabilities", "authentication", "defaultInputModes", "defaultOutputModes", "skills"];
+const DEFAULT_SECTIONS = ["capabilities", "defaultInputModes", "defaultOutputModes", "skills"];
 
 const findings = findingsFor(RULE);
 
@@ -35,9 +35,6 @@ const structuralFail = (version) => {
     ["defaultOutputModes as an empty string", withSections(version, { defaultOutputModes: "" }), [["defaultOutputModes", isEmpty("defaultOutputModes")]]],
     ["skills missing", withSections(version, { skills: undefined }), [["", notDeclared("skills")]]],
     ["skills null", withSections(version, { skills: null }), [["skills", isEmpty("skills")]]],
-    [`${auth} null`, withSections(version, { [auth]: null }), [[auth, isEmpty("authentication")]]],
-    [`${auth} empty`, withSections(version, { [auth]: version === "v0.1" ? {} : {} }), [[auth, isEmpty("authentication")]]],
-    [`${auth} missing`, withSections(version, { [auth]: undefined }), [["", notDeclared("authentication")]]],
     [
       "a card with only a name and a description",
       { name: "Bare Agent", description: "Declares nothing else." },
@@ -48,6 +45,9 @@ const structuralFail = (version) => {
 };
 
 const structuralOk = (version) => [
+  ["authentication missing, not required by default", withSections(version, { [authKey(version)]: undefined })],
+  ["authentication empty, not required by default", withSections(version, { [authKey(version)]: {} })],
+  ["authentication null, not required by default", withSections(version, { [authKey(version)]: null })],
   ["a root list", [okExample(version)]],
   ["a root string", "agent-card"],
   ["a root null", null],
@@ -66,6 +66,9 @@ const PARAMS = (version) => {
   const v01 = version === "v0.1";
   return [
     ["a blank value requires nothing", "", {}, []],
+    ["authentication when it is configured and missing", "authentication", withSections(version, { [authKey(version)]: undefined }), [["", notDeclared("authentication")]]],
+    ["authentication when it is configured and empty", "authentication", withSections(version, { [authKey(version)]: {} }), [[authKey(version), isEmpty("authentication")]]],
+    ["authentication with the default sections", "capabilities,authentication,defaultInputModes,defaultOutputModes,skills", failExample(version), [["", notDeclared("defaultOutputModes")], v01 ? ["", notDeclared("authentication")] : [authKey(version), isEmpty("authentication")], ["skills", isEmpty("skills")]].sort(byPathAndMessage)],
     ["only separators require nothing", " ,, ", { name: "Bare Agent" }, []],
     ["name, description and version", "name,description,version", withSections(version, { version: undefined }), [["", notDeclared("version")]]],
     ["url is satisfied by supportedInterfaces in v1.0", "url", ok, []],

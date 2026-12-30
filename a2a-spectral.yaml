@@ -261,7 +261,7 @@ rules:
         required-capabilities: streaming,pushNotifications
 
   a2a:A2R018:
-    description: "The Agent Card must declare the required sections, none of them empty (default: capabilities, authentication, input and output modes and skills)."
+    description: "The Agent Card must declare the required sections, none of them empty (default: capabilities, input and output modes and skills)."
     message: "A2R018: {{error}}"
     documentationUrl: "https://github.com/apiaddicts/agent-style-guide-spectral/blob/main/docs/resources/A2R018.md"
     severity: error
@@ -270,7 +270,7 @@ rules:
     then:
       function: a2a-required-sections
       functionOptions:
-        required-sections: capabilities,authentication,defaultInputModes,defaultOutputModes,skills
+        required-sections: capabilities,defaultInputModes,defaultOutputModes,skills
 
   a2a:A2R019:
     description: "The Agent Card must declare its authentication, and every scheme must be complete."
